@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK-Msutong Chinese Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pinyin: #8a4fff;
+            --primary-elem: #00b894;
+            --primary-inter: #0984e3;
+            --primary-adv: #d63031;
+            
+            --bg-pinyin: #f3ebff;
+            --bg-elem: #e6f7f4;
+            --bg-inter: #e6f2fc;
+            --bg-adv: #ffebeb;
+            
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fafbfc;
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .api-config-btn {
+            background-color: #f1f2f6;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .api-config-btn:hover {
+            background-color: #dfe4ea;
+            color: var(--text-dark);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px 80px 15px;
+        }
+
+        /* Banner quảng bá */
+        .intro-banner {
+            background: linear-gradient(135deg, #2d3436 0%, #1e272e 100%);
+            color: var(--white);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-banner::before {
+            content: '中文';
+            position: absolute;
+            right: -10px;
+            bottom: -20px;
+            font-size: 110px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.04);
+            pointer-events: none;
+        }
+
+        .intro-banner h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .intro-banner p {
+            font-size: 13px;
+            color: #dfe4ea;
+            max-width: 650px;
+        }
+
+        /* Tabs cấp độ học */
+        .level-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .level-tab-btn {
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .level-tab-btn .tab-icon {
+            font-size: 24px;
+        }
+
+        .level-tab-btn .tab-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .level-tab-btn .tab-sub {
+            font-size: 10px;
+            color: var(--text-light);
+        }
+
+        /* Trạng thái Active cho Level Tabs */
+        .level-tab-btn[data-level="pinyin"].active {
+            border-color: var(--primary-pinyin);
+            background-color: var(--bg-pinyin);
+        }
+        .level-tab-btn[data-level="pinyin"].active .tab-title { color: var(--primary-pinyin); }
+
+        .level-tab-btn[data-level="elementary"].active {
+            border-color: var(--primary-elem);
+            background-color: var(--bg-elem);
+        }
+        .level-tab-btn[data-level="elementary"].active .tab-title { color: var(--primary-elem); }
+
+        .level-tab-btn[data-level="intermediate"].active {
+            border-color: var(--primary-inter);
+            background-color: var(--bg-inter);
+        }
+        .level-tab-btn[data-level="intermediate"].active .tab-title { color: var(--primary-inter); }
+
+        .level-tab-btn[data-level="advanced"].active {
+            border-color: var(--primary-adv);
+            background-color: var(--bg-adv);
+        }
+        .level-tab-btn[data-level="advanced"].active .tab-title { color: var(--primary-adv); }
+
+        /* Chọn kỹ năng */
+        .skill-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .skill-btn {
+            background: #f1f2f6;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-light);
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .skill-btn.active {
+            background-color: var(--text-dark);
+            color: var(--white);
+        }
+
+        /* Khung bài tập chính */
+        .exercise-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            min-height: 350px;
+            position: relative;
+        }
+
+        /* Header của thẻ bài tập */
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f2f6;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-type-tag {
+            background-color: #f1f2f6;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .btn-speak-main {
+            background-color: #ffeaa7;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #d63031;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-speak-main:hover {
+            background-color: #ffd32a;
+        }
+
+        /* Thể hiện câu tiếng Trung, Pinyin */
+        .chinese-showcase {
+            text-align: center;
+            margin: 20px 0 30px 0;
+            padding: 15px;
+            background-color: #fcfdfe;
+            border-radius: var(--radius-md);
+        }
+
+        .chinese-text-display {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .pinyin-display {
+            font-size: 18px;
+            color: var(--primary-inter);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Chi tiết Pinyin bổ trợ học âm */
+        .pinyin-guide-box {
+            background-color: var(--bg-pinyin);
+            border-left: 4px solid var(--primary-pinyin);
+            padding: 15px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: 20px;
+        }
+
+        .pinyin-guide-box h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-pinyin);
+            margin-bottom: 6px;
+        }
+
+        .pinyin-guide-box p {
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        /* Gợi ý tiếng Việt */
+        .translation-hint {
+            font-size: 14px;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        /* Phần tương tác đầu vào học viên */
+        .interaction-area {
+            margin-bottom: 25px;
+        }
+
+        /* 1. Trắc nghiệm */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .option-card:hover {
+            background-color: #e9ecef;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary-inter);
+            background-color: var(--bg-inter);
+            color: var(--primary-inter);
+        }
+
+        /* 2. Drag & Drop Ghép Câu */
+        .word-chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 15px;
+            min-height: 45px;
+            padding: 10px;
+            border: 2px dashed #dfe4ea;
+            border-radius: var(--radius-md);
+        }
+
+        .word-chip {
+            background-color: var(--white);
+            border: 1px solid #ced6e0;
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .word-chip:hover {
+            background-color: #f1f2f6;
+        }
+
+        .word-chip.used {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .scrambled-workspace {
+            min-height: 55px;
+            border: 2px solid var(--primary-elem);
+            background-color: var(--bg-elem);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* 3. Nhập liệu viết / Nói */
+        .text-input-box {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ced6e0;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .text-input-box:focus {
+            border-color: var(--primary-inter);
+            box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.15);
+        }
+
+        .speaking-btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .mic-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: #ff7675;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 26px;
+            box-shadow: 0 4px 15px rgba(255, 118, 117, 0.4);
+            transition: var(--transition);
+        }
+
+        .mic-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .mic-btn.recording {
+            animation: pulse-mic 1.5s infinite;
+            background-color: #d63031;
+        }
+
+        @keyframes pulse-mic {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 48, 49, 0.7); }
+            70% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(214, 48, 49, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 48, 49, 0); }
+        }
+
+        /* Khu vực hiển thị kết quả & Giải thích */
+        .feedback-panel {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            display: none;
+        }
+
+        .feedback-panel.correct {
+            background-color: #e6f7f4;
+            border-left: 5px solid var(--primary-elem);
+        }
+
+        .feedback-panel.incorrect {
+            background-color: #ffebeb;
+            border-left: 5px solid var(--primary-adv);
+        }
+
+        .feedback-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-title.correct { color: var(--primary-elem); }
+        .feedback-title.incorrect { color: var(--primary-adv); }
+
+        .explanation-content {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* Nút Submit & Tiếp tục */
+        .action-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-submit {
+            background-color: var(--text-dark);
+            color: var(--white);
+            flex: 2;
+        }
+
+        .btn-submit:hover {
+            background-color: #000000;
+        }
+
+        .btn-next {
+            background-color: #f1f2f6;
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .btn-next:hover {
+            background-color: #dfe4ea;
+        }
+
+        /* Pop-up cấu hình API Key */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Tải spinner */
+        .spinner-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255,255,255,0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-lg);
+            z-index: 10;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-inter);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        /* Thông báo nhỏ */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #2d3436;
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2000;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Chỉnh độ rộng thanh âm lượng tts */
+        .speed-slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .speed-slider {
+            width: 60px;
+            accent-color: var(--primary-inter);
+        }
+
+        /* Ẩn các khối theo tab */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .level-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .exercise-card {
+                padding: 20px;
+            }
+            .chinese-text-display {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🇨🇳</span>
+                <div class="logo-text">
+                    <h1>HSK-Msutong Master</h1>
+                    <p>Giáo trình 14 năm kinh nghiệm Đại học</p>
+                </div>
+            </div>
+            <button class="api-config-btn" id="openApiModalBtn">
+                🔑 Cấu hình Gemini API
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Banner giới thiệu -->
+        <div class="intro-banner">
+            <h2>Học Tiếng Trung Không Giới Hạn</h2>
+            <p>Trợ lý AI đồng hành giúp rèn luyện đầy đủ 4 kỹ năng Nghe - Nói - Đọc - Viết dựa trên chuẩn khung chương trình HSK 1-6 và giáo trình Msutong hiện đại bậc nhất hiện nay.</p>
+        </div>
+
+        <!-- Thanh phân loại cấp độ -->
+        <div class="level-tabs">
+            <button class="level-tab-btn active" data-level="pinyin">
+                <span class="tab-icon">🗣️</span>
+                <span class="tab-title">Luyện Âm Cơ Bản</span>
+                <span class="tab-sub">Phát âm & Thơ ca</span>
+            </button>
+            <button class="level-tab-btn" data-level="elementary">
+                <span class="tab-icon">🌱</span>
+                <span class="tab-title">Sơ Cấp</span>
+                <span class="tab-sub">HSK 1-2 & Msutong Sơ</span>
+            </button>
+            <button class="level-tab-btn" data-level="intermediate">
+                <span class="tab-icon">🚀</span>
+                <span class="tab-title">Trung Cấp</span>
+                <span class="tab-sub">HSK 3-4 & Msutong Trung</span>
+            </button>
+            <button class="level-tab-btn" data-level="advanced">
+                <span class="tab-icon">👑</span>
+                <span class="tab-title">Cao Cấp</span>
+                <span class="tab-sub">HSK 5-6</span>
+            </button>
+        </div>
+
+        <!-- Thanh chọn kỹ năng (Chỉ hiện khi không thuộc Pinyin) -->
+        <div class="skill-selector id="skillSelector" class="hidden">
+            <button class="skill-btn active" data-skill="listening">👂 Luyện Nghe (听力)</button>
+            <button class="skill-btn" data-skill="speaking">🗣️ Luyện Nói (口语)</button>
+            <button class="skill-btn" data-skill="reading_writing">📝 Đọc & Viết (读写)</button>
+        </div>
+
+        <!-- Khung hiển thị bài tập chính -->
+        <div class="exercise-card">
+            <div class="spinner-container" id="loadingSpinner">
+                <div class="spinner"></div>
+                <div class="spinner-text" id="spinnerText">Đang tải đề thi từ Thầy Cô AI...</div>
+            </div>
+
+            <!-- Bài tập Header -->
+            <div class="exercise-header">
+                <span class="exercise-type-tag" id="exTypeTag">Luyện âm & Thơ ca</span>
+                <div class="speed-slider-container">
+                    <span>Tốc độ đọc:</span>
+                    <input type="range" class="speed-slider" id="speechSpeed" min="0.5" max="1.2" step="0.1" value="0.8">
+                    <button class="btn-speak-main" id="btnPlayAudio">
+                        🔊 Phát âm mẫu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Showcase chữ Hán -->
+            <div class="chinese-showcase">
+                <div class="chinese-text-display" id="mainChineseDisplay">你好</div>
+                <div class="pinyin-display" id="mainPinyinDisplay">Nǐ hǎo</div>
+            </div>
+
+            <!-- Khung hỗ trợ Pinyin (dùng nhiều ở bài Pinyin) -->
+            <div class="pinyin-guide-box" id="pinyinGuideBox">
+                <h4 id="guideTitle">Hướng dẫn luyện âm</h4>
+                <p id="guideText">Cúi nhẹ đầu, môi khép hờ tự nhiên rồi phát âm thanh điệu một cách tròn trịa.</p>
+            </div>
+
+            <!-- Bản dịch gợi ý -->
+            <div class="translation-hint" id="mainTranslation">Xin chào</div>
+
+            <!-- Phân khu tương tác -->
+            <div class="interaction-area">
+                <!-- 1. Giao diện Trắc nghiệm -->
+                <div class="options-grid hidden" id="optionsGrid">
+                    <!-- Option cards render bằng JS -->
+                </div>
+
+                <!-- 2. Giao diện Drag & Drop Ghép Câu -->
+                <div class="drag-drop-interface hidden" id="dragDropInterface">
+                    <div class="scrambled-workspace" id="scrambledWorkspace" placeholder="Nhấp chọn từ bên dưới để tạo thành câu..."></div>
+                    <div class="word-chips-container" id="wordChipsContainer"></div>
+                </div>
+
+                <!-- 3. Nhập văn bản hoặc micro -->
+                <div class="text-and-mic-area hidden" id="textAndMicArea">
+                    <input type="text" class="text-input-box" id="textAnswerInput" placeholder="Nhập đáp án của bạn tại đây...">
+                    
+                    <div class="speaking-btn-container hidden" id="speakingArea">
+                        <button class="mic-btn" id="btnMic">🎙️</button>
+                        <div class="spinner-text" id="speechResultText" style="text-align: center; font-size:12px;">Nhấp mic để bắt đầu luyện nói nói bằng tiếng Trung...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng kết quả -->
+            <div class="feedback-panel" id="feedbackPanel">
+                <h3 class="feedback-title" id="feedbackTitle">Đang kiểm tra...</h3>
+                <div class="explanation-content" id="explanationContent">
+                    Nhấp nút Kiểm Tra để xem phân tích chi tiết.
+                </div>
+            </div>
+
+            <!-- Các nút hành động chính -->
+            <div class="action-row">
+                <button class="btn btn-submit" id="btnSubmit">Kiểm Tra Đáp Án</button>
+                <button class="btn btn-next" id="btnNext">Sinh Đề Mới 🔄</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal cấu hình API -->
+    <div class="modal" id="apiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Cấu hình API Key</h3>
+                <button class="close-modal" id="closeApiModalBtn">&times;</button>
+            </div>
+            <p style="font-size: 13px; color: var(--text-light); margin-bottom: 15px;">
+                Nhập Gemini API key của bạn để hệ thống có thể tạo ra vô vàn câu hỏi và bài học thông minh tức thì. Nếu không nhập, hệ thống sẽ chạy bằng cơ sở dữ liệu mẫu tích hợp sẵn.
+            </p>
+            <input type="password" class="text-input-box" id="apiKeyInput" placeholder="Dán Gemini API Key của bạn...">
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-submit" style="padding: 10px;" id="btnSaveApiKey">Lưu khóa</button>
+                <button class="btn btn-next" style="padding: 10px;" id="btnClearApiKey">Xóa khóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Lưu cấu hình thành công!</div>
+
+    <script>
+        // --- DATA DỰ PHÒNG CHẤT LƯỢNG CAO (15 BÀI TẬP) ---
+        const FALLBACK_DATA = {
+            pinyin: [
+                {
+                    type: "pinyin_drill",
+                    title: "Luyện âm: Thanh mẫu J, Q, X",
+                    chinese_text: "学习 (Xuéxí)",
+                    pinyin: "xué xí",
+                    vietnamese_translation: "Học tập",
+                    audio_text_to_speak: "学习",
+                    practice_guide: "Thanh mẫu 'x' phát âm bằng cách để mặt lưỡi tiếp xúc nhẹ với hàm ếch cứng phía trước, cho luồng hơi thoát ra tự nhiên.",
+                    highlights: ["Âm 'X' là âm mặt lưỡi khép nhẹ", "Thanh 2 kéo hơi dài đi lên"]
+                },
+                {
+                    type: "poem_or_song",
+                    title: "Học qua thơ: Tĩnh Dạ Tư (静夜思)",
+                    chinese_text: "床前明月光，疑是地上霜。",
+                    pinyin: "Chuáng qián míng yuè guāng, yí shì dì shàng shuāng.",
+                    vietnamese_translation: "Đầu giường ánh trăng rọi, Ngỡ đất phủ sương mù.",
+                    audio_text_to_speak: "床前明月光，疑是地上霜。",
+                    practice_guide: "Học cách phát âm chuẩn xác các âm uốn lưỡi sh (shuāng, shì) và âm chu môi chuáng.",
+                    highlights: ["Thanh điệu uyển chuyển rành rọt từng chữ", "Luyện âm hơi rung uốn lưỡi với 'sh'"]
+                },
+                {
+                    type: "poem_or_song",
+                    title: "Nhạc hoa qua pinyin: Ánh Trăng Nói Hộ Lòng Tôi (月亮代表我的心)",
+                    chinese_text: "你问我爱你有多深，我爱你有几分。",
+                    pinyin: "Nǐ wèn wǒ ài nǐ yǒu duō shēn, wǒ ài nǐ yǒu jǐ fēn.",
+                    vietnamese_translation: "Anh hỏi em yêu anh sâu đậm dường nào, em yêu anh bao nhiêu phần.",
+                    audio_text_to_speak: "你问我爱你有多深，我爱你有几分。",
+                    practice_guide: "Mẫu câu dùng để luyện thanh 3 liên tiếp (nǐ, wǒ, yǒu, jǐ). Khi hai thanh 3 đứng cạnh nhau, thanh thứ nhất đổi thành thanh 2.",
+                    highlights: ["Quy tắc biến điệu thanh 3 đặc thù", "Sử dụng các thanh điệu mượt mà theo điệu nhạc"]
+                }
+            ],
+            elementary: {
+                listening: [
+                    {
+                        type: "listen_and_choose",
+                        chinese_audio_text: "我想去商店买东西。",
+                        pinyin: "Wǒ xiǎng qù shāngdiàn mǎi dōngxi.",
+                        english_translation: "Tôi muốn đi cửa hàng mua đồ.",
+                        question: "Người nói muốn đi đâu?",
+                        options: ["A. 学校 (Trường học)", "B. 商店 (Cửa hàng)", "C. 医院 (Bệnh viện)", "D. 机场 (Sân bay)"],
+                        correct_answer: "B. 商店 (Cửa hàng)",
+                        explanation: "Trong tệp âm thanh có cụm '去商店' (qù shāngdiàn) mang ý nghĩa là đi đến cửa hàng."
+                    }
+                ],
+                speaking: [
+                    {
+                        type: "read_aloud",
+                        prompt_chinese: "今天天气很好。",
+                        pinyin: "Jīntiān tiānqì hěn hǎo.",
+                        vietnamese_guideline: "Hãy nhấn phát âm mẫu và tập đọc theo to, rõ ràng câu trên.",
+                        sample_answer: "今天天气很好。",
+                        explanation: "Câu diễn đạt: Thời tiết hôm nay rất tốt. Chú ý biến điệu của chữ '很' thành thanh 2 khi đi với '好'."
+                    }
+                ],
+                reading_writing: [
+                    {
+                        type: "sentence_unscramble",
+                        incorrect_or_scrambled_elements: ["苹果", "我", "吃", "喜欢"],
+                        vietnamese_hint: "Tôi thích ăn táo.",
+                        correct_answer: "我喜欢吃苹果",
+                        explanation: "Cấu trúc chủ ngữ (我) + động từ chỉ trạng thái tâm lý (喜欢) + động từ hành động (吃) + tân ngữ (苹果)."
+                    }
+                ]
+            },
+            intermediate: {
+                listening: [
+                    {
+                        type: "listen_and_choose",
+                        chinese_audio_text: "虽然汉语很难，但是我还是坚持学习。",
+                        pinyin: "Suīrán Hànyǔ hěn nán, dànshì wǒ háishì jiānchí xuéxí.",
+                        english_translation: "Mặc dù tiếng Trung rất khó nhưng tôi vẫn kiên trì học tập.",
+                        question: "Thái độ của người nói đối với việc học tiếng Trung là gì?",
+                        options: ["A. Muốn từ bỏ", "B. Vẫn kiên trì học", "C. Thấy rất dễ dàng", "D. Nhờ người khác học hộ"],
+                        correct_answer: "B. Vẫn kiên trì học",
+                        explanation: "Sử dụng cấu trúc tương phản '虽然... 但是...' (Tuy... nhưng...). Cụm '坚持学习' có nghĩa là kiên trì học tập."
+                    }
+                ],
+                speaking: [
+                    {
+                        type: "topic_discussion",
+                        prompt_chinese: "谈谈你的周末计划。",
+                        pinyin: "Tántan nǐ de zhōumò jìhuà.",
+                        vietnamese_guideline: "Hãy nói về kế hoạch cuối tuần của bạn (Ít nhất 3 câu, dùng từ 去, 和, 打算).",
+                        sample_answer: "我周末打算去超市。我和朋友一起吃饭。然后回家睡觉。",
+                        explanation: "Phản xạ nói về chủ đề kế hoạch cá nhân. Hãy cố gắng sử dụng các từ liên kết như 然后 (sau đó) để bài nói mạch lạc hơn."
+                    }
+                ],
+                reading_writing: [
+                    {
+                        type: "error_correction",
+                        incorrect_or_scrambled_elements: "我跟她昨天一起看电影了。",
+                        vietnamese_hint: "Tôi và cô ấy ngày hôm qua đã cùng nhau đi xem phim.",
+                        correct_answer: "我昨天跟她一起看电影了",
+                        explanation: "Trạng ngữ chỉ thời gian '昨天' trong tiếng Trung phải đứng trước cụm giới từ '跟她一起' chỉ đối tượng cùng thực hiện hành động."
+                    }
+                ]
+            },
+            advanced: {
+                listening: [
+                    {
+                        type: "listen_and_choose",
+                        chinese_audio_text: "面对困难，我们不仅不能退缩，反而要激流勇进，迎难而上。",
+                        pinyin: "Miànduì kùnnán, wǒmen bùjǐn bùnéng tuìsuō, fǎn'ér yào jīliúyǒngjìn, yíngnán'érshàng.",
+                        english_translation: "Đối mặt với khó khăn, chúng ta không những không được chùn bước mà ngược lại phải tiến bước mạnh mẽ, dũng cảm đối mặt.",
+                        question: "Người nói khuyên chúng ta nên làm gì khi gặp khó khăn?",
+                        options: ["A. Tránh né ngay", "B. Tiến lên dũng cảm", "C. Chờ người khác giúp", "D. Bỏ cuộc sớm"],
+                        correct_answer: "B. Tiến lên dũng cảm",
+                        explanation: "Cụm thành ngữ '迎难而上' và '激流勇进' biểu thị tinh thần dũng cảm, đối đầu trực tiếp để vượt qua thử thách."
+                    }
+                ],
+                speaking: [
+                    {
+                        type: "topic_discussion",
+                        prompt_chinese: "你如何看待人工智能对教育行业的影响？",
+                        pinyin: "Nǐ rúhé kàndài réngōng zhìnéng duì jiàoyù hángyè de yǐngxiǎng?",
+                        vietnamese_guideline: "Phát biểu quan điểm về tác động của AI đối với ngành giáo dục. Sử dụng từ vựng cao cấp như 双刃剑 (con dao hai lưỡi), 替代 (thay thế), 辅助 (hỗ trợ).",
+                        sample_answer: "我认为人工智能是双刃剑。它能辅助老师教学，但不能完全替代老师的感情关怀。",
+                        explanation: "Yêu cầu lập luận chặt chẽ cấp độ HSK 5-6. Diễn đạt logic đa tầng giúp ghi điểm nói học thuật."
+                    }
+                ],
+                reading_writing: [
+                    {
+                        type: "error_correction",
+                        incorrect_or_scrambled_elements: "不仅他很聪明，而且非常刻苦。",
+                        vietnamese_hint: "Anh ấy không những thông minh mà còn cực kỳ chăm chỉ.",
+                        correct_answer: "He (他) đứng đầu câu: 他不仅很聪明，而且非常刻苦",
+                        explanation: "Khi hai phân câu có cùng chủ ngữ '他', thì chủ ngữ phải đặt ở vị trí trước liên từ '不仅'."
+                    }
+                ]
+            }
+        };
+
+        // --- CÁC BIẾN TRẠNG THÁI APP ---
+        let currentLevel = "pinyin";
+        let currentSkill = "listening";
+        let currentExercise = null;
+        let selectedOption = null;
+        let selectedChips = [];
+        let recognition = null;
+
+        // --- DOM ELEMENTS ---
+        const levelButtons = document.querySelectorAll(".level-tab-btn");
+        const skillSelector = document.getElementById("skillSelector");
+        const skillButtons = document.querySelectorAll(".skill-btn");
+        const loadingSpinner = document.getElementById("loadingSpinner");
+        const spinnerText = document.getElementById("spinnerText");
+        
+        const exTypeTag = document.getElementById("exTypeTag");
+        const mainChineseDisplay = document.getElementById("mainChineseDisplay");
+        const mainPinyinDisplay = document.getElementById("mainPinyinDisplay");
+        const pinyinGuideBox = document.getElementById("pinyinGuideBox");
+        const guideTitle = document.getElementById("guideTitle");
+        const guideText = document.getElementById("guideText");
+        const mainTranslation = document.getElementById("mainTranslation");
+        
+        const optionsGrid = document.getElementById("optionsGrid");
+        const dragDropInterface = document.getElementById("dragDropInterface");
+        const scrambledWorkspace = document.getElementById("scrambledWorkspace");
+        const wordChipsContainer = document.getElementById("wordChipsContainer");
+        const textAndMicArea = document.getElementById("textAndMicArea");
+        const textAnswerInput = document.getElementById("textAnswerInput");
+        const speakingArea = document.getElementById("speakingArea");
+        const btnMic = document.getElementById("btnMic");
+        const speechResultText = document.getElementById("speechResultText");
+        
+        const feedbackPanel = document.getElementById("feedbackPanel");
+        const feedbackTitle = document.getElementById("feedbackTitle");
+        const explanationContent = document.getElementById("explanationContent");
+        
+        const btnSubmit = document.getElementById("btnSubmit");
+        const btnNext = document.getElementById("btnNext");
+        const btnPlayAudio = document.getElementById("btnPlayAudio");
+        const speechSpeed = document.getElementById("speechSpeed");
+        
+        const openApiModalBtn = document.getElementById("openApiModalBtn");
+        const closeApiModalBtn = document.getElementById("closeApiModalBtn");
+        const apiModal = document.getElementById("apiModal");
+        const apiKeyInput = document.getElementById("apiKeyInput");
+        const btnSaveApiKey = document.getElementById("btnSaveApiKey");
+        const btnClearApiKey = document.getElementById("btnClearApiKey");
+        const toast = document.getElementById("toast");
+
+        // --- CẤU HÌNH API KEY (Lưu qua localStorage) ---
+        let GEMINI_API_KEY = localStorage.getItem("GEMINI_API_KEY") || "";
+        if (GEMINI_API_KEY) {
+            apiKeyInput.value = GEMINI_API_KEY;
+            openApiModalBtn.textContent = "🔑 Khóa API đã bật";
+            openApiModalBtn.style.color = "var(--primary-elem)";
+        }
+
+        // --- TỰ ĐỘNG THIẾT LẬP KHI KHỞI ĐỘNG ---
+        window.addEventListener("load", () => {
+            initSpeechRecognition();
+            loadNewExercise();
+        });
+
+        // --- CHUYỂN TAB CẤP ĐỘ ---
+        levelButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                levelButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentLevel = btn.getAttribute("data-level");
+                
+                if (currentLevel === "pinyin") {
+                    skillSelector.style.display = "none";
+                } else {
+                    skillSelector.style.display = "flex";
+                }
+                loadNewExercise();
+            });
+        });
+
+        // --- CHUYỂN TAB KỸ NĂNG ---
+        skillButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                skillButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentSkill = btn.getAttribute("data-skill");
+                loadNewExercise();
+            });
+        });
+
+        // --- TTS PHÁT ÂM TIẾNG TRUNG ---
+        btnPlayAudio.addEventListener("click", () => {
+            let textToRead = "";
+            if (currentLevel === "pinyin") {
+                textToRead = currentExercise.audio_text_to_speak || currentExercise.chinese_text;
+            } else if (currentSkill === "listening") {
+                textToRead = currentExercise.chinese_audio_text;
+            } else if (currentSkill === "speaking") {
+                textToRead = currentExercise.prompt_chinese || currentExercise.sample_answer;
+            } else {
+                textToRead = currentExercise.correct_answer || mainChineseDisplay.textContent;
+            }
+            
+            if (!textToRead) return;
+
+            // Hủy giọng đọc cũ
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = "zh-CN";
+            utterance.rate = parseFloat(speechSpeed.value);
+            window.speechSynthesis.speak(utterance);
+        });
+
+        // --- KHỞI TẠO MICROPHONE (SpeechRecognition) ---
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.lang = "zh-CN";
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+
+                recognition.onstart = () => {
+                    btnMic.classList.add("recording");
+                    speechResultText.textContent = "🎙️ Đang lắng nghe giọng bạn...";
+                };
+
+                recognition.onresult = (event) => {
+                    const result = event.results[0][0].transcript;
+                    textAnswerInput.value = result;
+                    speechResultText.textContent = `Bạn đã nói: "${result}"`;
+                    btnMic.classList.remove("recording");
+                };
+
+                recognition.onerror = (e) => {
+                    btnMic.classList.remove("recording");
+                    speechResultText.textContent = "Lỗi nhận dạng âm thanh. Bạn hãy thử lại.";
+                    console.error(e);
+                };
+
+                recognition.onend = () => {
+                    btnMic.classList.remove("recording");
+                };
+            } else {
+                speechResultText.textContent = "Trình duyệt không hỗ trợ micro nói. Bạn có thể gõ chữ.";
+            }
+        }
+
+        btnMic.addEventListener("click", () => {
+            if (recognition) {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    recognition.stop();
+                }
+            } else {
+                showToast("Microphone chưa sẵn sàng hoặc không được hỗ trợ.");
+            }
+        });
+
+        // --- CÁC SỰ KIỆN API MODAL ---
+        openApiModalBtn.addEventListener("click", () => { apiModal.style.display = "flex"; });
+        closeApiModalBtn.addEventListener("click", () => { apiModal.style.display = "none"; });
+        btnSaveApiKey.addEventListener("click", () => {
+            const key = apiKeyInput.value.trim();
+            if (key) {
+                GEMINI_API_KEY = key;
+                localStorage.setItem("GEMINI_API_KEY", key);
+                openApiModalBtn.textContent = "🔑 Khóa API đã bật";
+                openApiModalBtn.style.color = "var(--primary-elem)";
+                showToast("Đã lưu API Key thành công!");
+                apiModal.style.display = "none";
+            } else {
+                showToast("Vui lòng nhập khóa hợp lệ.");
+            }
+        });
+        btnClearApiKey.addEventListener("click", () => {
+            GEMINI_API_KEY = "";
+            localStorage.removeItem("GEMINI_API_KEY");
+            apiKeyInput.value = "";
+            openApiModalBtn.textContent = "🔑 Cấu hình Gemini API";
+            openApiModalBtn.style.color = "var(--text-light)";
+            showToast("Đã xoá API Key thành công.");
+            apiModal.style.display = "none";
+        });
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+        // --- SINH BÀI TẬP MỚI ---
+        btnNext.addEventListener("click", () => {
+            loadNewExercise();
+        });
+
+        // --- KHỞI TẠO/TẢI BÀI TẬP MỚI ---
+        async function loadNewExercise() {
+            showLoading(true);
+            feedbackPanel.style.display = "none";
+            textAnswerInput.value = "";
+            selectedOption = null;
+            selectedChips = [];
+            speechResultText.textContent = "Nhấp mic để bắt đầu luyện nói nói bằng tiếng Trung...";
+
+            // Ẩn tất cả phân vùng nhập liệu trước khi kích hoạt lại đúng kỹ năng
+            optionsGrid.classList.add("hidden");
+            dragDropInterface.classList.add("hidden");
+            textAndMicArea.classList.add("hidden");
+            speakingArea.classList.add("hidden");
+            pinyinGuideBox.classList.add("hidden");
+
+            let exercise = null;
+
+            if (GEMINI_API_KEY) {
+                try {
+                    exercise = await fetchFromGemini();
+                } catch (err) {
+                    console.warn("Lỗi Gemini API. Đang tự động chuyển sang cơ sở dữ liệu mẫu dự phòng.", err);
+                    exercise = getRandomFallback();
+                }
+            } else {
+                exercise = getRandomFallback();
+            }
+
+            if (exercise) {
+                currentExercise = exercise;
+                renderExercise(exercise);
+            } else {
+                showToast("Lỗi định dạng bài tập. Vui lòng thử lại.");
+            }
+            showLoading(false);
+        }
+
+        function showLoading(isLoading) {
+            loadingSpinner.style.display = isLoading ? "flex" : "none";
+        }
+
+        // --- CHỌN BÀI TẬP DỰ PHÒNG ---
+        function getRandomFallback() {
+            if (currentLevel === "pinyin") {
+                const pinyinArr = FALLBACK_DATA.pinyin;
+                return pinyinArr[Math.floor(Math.random() * pinyinArr.length)];
+            } else {
+                const skillArr = FALLBACK_DATA[currentLevel][currentSkill];
+                return skillArr[Math.floor(Math.random() * skillArr.length)];
+            }
+        }
+
+        // --- GỌI INTERFACE GEMINI API (CÔNG NGHỆ CHÍNH) ---
+        async function fetchFromGemini() {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+            
+            let userPrompt = "";
+            if (currentLevel === "pinyin") {
+                userPrompt = `Tạo 1 bài học tiếng Trung cho chuyên mục 'Pinyin & Pronunciation' (Phát âm cơ bản). Trả về JSON thuần tuý.`;
+            } else {
+                userPrompt = `Tạo một bài tập tiếng Trung cho Cấp độ: '${currentLevel}' và Kỹ năng: '${currentSkill}'. Hãy tuân thủ cấu trúc của giáo trình HSK 1-6 và Msutong. Trả về JSON thuần tuý.`;
+            }
+
+            const response = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [
+                        {
+                            role: "user",
+                            parts: [
+                                {
+                                    text: `Bạn là Giáo sư giảng dạy ngôn ngữ tiếng Trung giàu kinh nghiệm 14 năm dạy đại học.
+Hãy tạo 1 bài tập theo yêu cầu sau và phản hồi bằng định dạng JSON thuần nhất không có backticks, không markdown: ${userPrompt}
+
+CẤU TRÚC JSON PHẢI LÀ:
+1. Nếu là Pinyin:
+{
+  "category": "pinyin_pronunciation",
+  "type": "pinyin_drill" hoặc "poem_or_song",
+  "title": "Tiêu đề bài học ngắn gọn bằng tiếng Việt",
+  "chinese_text": "Chữ Hán mẫu",
+  "pinyin": "Phiên âm pinyin",
+  "vietnamese_translation": "Dịch nghĩa tiếng Việt",
+  "audio_text_to_speak": "Chữ hán chính xác để giọng đọc đọc mẫu",
+  "practice_guide": "Lời khuyên, hướng dẫn cách đặt lưỡi, mở khẩu hình chi tiết bằng tiếng Việt",
+  "highlights": ["Gợi ý thanh mẫu vận mẫu cần chú ý"]
+}
+
+2. Nếu Kỹ năng là Listening (Nghe):
+{
+  "skill": "listening",
+  "type": "listen_and_choose" hoặc "listen_and_write",
+  "chinese_audio_text": "Câu tiếng Trung để máy đọc lên",
+  "pinyin": "pinyin",
+  "english_translation": "Dịch nghĩa tiếng Việt",
+  "question": "Câu hỏi tiếng Việt trắc nghiệm (chỉ có khi là listen_and_choose)",
+  "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+  "correct_answer": "Đáp án đúng chính xác",
+  "explanation": "Giải thích chi tiết ngữ pháp, cấu trúc bằng tiếng Việt"
+}
+
+3. Nếu Kỹ năng là Speaking (Nói):
+{
+  "skill": "speaking",
+  "type": "topic_discussion" hoặc "read_aloud",
+  "prompt_chinese": "Đoạn tiếng Trung gợi ý nói hoặc câu để đọc",
+  "pinyin": "Phiên âm pinyin",
+  "vietnamese_guideline": "Hướng dẫn gợi ý nói chi tiết tiếng Việt",
+  "sample_answer": "Câu trả lời tiếng Trung mẫu lý tưởng nhất",
+  "explanation": "Giải thích cấu trúc tiếng Việt"
+}
+
+4. Nếu Kỹ năng là Reading_writing (Đọc Viết):
+{
+  "skill": "reading_writing",
+  "type": "sentence_unscramble" hoặc "error_correction",
+  "incorrect_or_scrambled_elements": ["từ 1", "từ 2", "từ 3"] (nếu là dạng ghép câu) hoặc "1 câu bị sai ngữ pháp" (nếu là sửa lỗi sai),
+  "vietnamese_hint": "Bản dịch nghĩa gợi ý",
+  "correct_answer": "Câu đúng chuẩn xác",
+  "explanation": "Phân tích ngữ pháp tiếng Việt"
+}`
+                                }
+                            ]
+                        }
+                    ]
+                })
+            });
+
+            const resultData = await response.json();
+            let rawText = resultData.candidates[0].content.parts[0].text;
+            
+            // Xử lý loại bỏ markdown backticks an toàn
+            rawText = rawText.replace(/```json/gi, "").replace(/```/g, "").trim();
+            return JSON.parse(rawText);
+        }
+
+        // --- RENDER GIAO DIỆN BÀI TẬP LÊN APP ---
+        function renderExercise(ex) {
+            // Đặt các thuộc tính mặc định
+            exTypeTag.textContent = ex.type || "Thực hành";
+            mainChineseDisplay.textContent = ex.chinese_text || ex.chinese_audio_text || ex.prompt_chinese || "Chữ Hán";
+            mainPinyinDisplay.textContent = ex.pinyin || "";
+            mainTranslation.textContent = ex.vietnamese_translation || ex.vietnamese_hint || ex.english_translation || "";
+
+            // Xử lý theo loại bài học
+            if (currentLevel === "pinyin") {
+                exTypeTag.textContent = ex.type === "pinyin_drill" ? "Luyện Phiên Âm" : "Học Qua Thơ/Bài hát";
+                pinyinGuideBox.classList.remove("hidden");
+                guideTitle.textContent = ex.title || "Hướng dẫn đặt lưỡi";
+                guideText.textContent = ex.practice_guide || "Không có hướng dẫn";
+                textAndMicArea.classList.remove("hidden");
+                speakingArea.classList.remove("hidden");
+            } 
+            else if (currentSkill === "listening") {
+                if (ex.type === "listen_and_choose") {
+                    exTypeTag.textContent = "Nghe và Chọn đáp án";
+                    optionsGrid.classList.remove("hidden");
+                    renderOptions(ex.options);
+                } else {
+                    exTypeTag.textContent = "Nghe và Viết lại";
+                    textAndMicArea.classList.remove("hidden");
+                }
+            } 
+            else if (currentSkill === "speaking") {
+                exTypeTag.textContent = ex.type === "read_aloud" ? "Nhìn Phiên Âm Đọc To" : "Nói Theo Chủ Đề";
+                textAndMicArea.classList.remove("hidden");
+                speakingArea.classList.remove("hidden");
+                pinyinGuideBox.classList.remove("hidden");
+                guideTitle.textContent = "Gợi ý luyện nói";
+                guideText.textContent = ex.vietnamese_guideline || "Đọc to hoặc nói tự do theo ý hiểu.";
+            } 
+            else if (currentSkill === "reading_writing") {
+                if (ex.type === "sentence_unscramble") {
+                    exTypeTag.textContent = "Ghép Từ Thành Câu";
+                    dragDropInterface.classList.remove("hidden");
+                    renderChips(ex.incorrect_or_scrambled_elements);
+                } else {
+                    exTypeTag.textContent = "Sửa Lỗi Sai Trong Câu";
+                    mainChineseDisplay.textContent = ex.incorrect_or_scrambled_elements;
+                    textAndMicArea.classList.remove("hidden");
+                }
+            }
+        }
+
+        // --- RENDER DANH SÁCH CHIP KHI GHÉP CÂU ---
+        function renderChips(words) {
+            wordChipsContainer.innerHTML = "";
+            scrambledWorkspace.innerHTML = "";
+            selectedChips = [];
+
+            if (!Array.isArray(words)) return;
+
+            // Xào trộn vị trí các chip từ ngẫu nhiên
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((word, index) => {
+                const chip = document.createElement("button");
+                chip.className = "word-chip";
+                chip.textContent = word;
+                chip.dataset.index = index;
+
+                chip.addEventListener("click", () => {
+                    if (!chip.classList.contains("used")) {
+                        chip.classList.add("used");
+                        selectedChips.push(word);
+                        renderWorkspace();
+                    }
+                });
+                wordChipsContainer.appendChild(chip);
+            });
+        }
+
+        function renderWorkspace() {
+            scrambledWorkspace.innerHTML = "";
+            selectedChips.forEach((word, idx) => {
+                const activeChip = document.createElement("span");
+                activeChip.className = "word-chip";
+                activeChip.style.backgroundColor = "var(--white)";
+                activeChip.style.borderColor = "var(--primary-elem)";
+                activeChip.textContent = word;
+                activeChip.addEventListener("click", () => {
+                    // Trả lại chip về kho
+                    selectedChips.splice(idx, 1);
+                    renderWorkspace();
+                    
+                    // Tìm chip gốc để hiển thị lại
+                    const originChips = wordChipsContainer.querySelectorAll(".word-chip");
+                    originChips.forEach(c => {
+                        if (c.textContent === word && c.classList.contains("used")) {
+                            c.classList.remove("used");
+                        }
+                    });
+                });
+                scrambledWorkspace.appendChild(activeChip);
+            });
+        }
+
+        // --- RENDER CÁC ĐÁP ÁN TRẮC NGHIỆM ---
+        function renderOptions(options) {
+            optionsGrid.innerHTML = "";
+            if (!options) return;
+
+            options.forEach(opt => {
+                const card = document.createElement("div");
+                card.className = "option-card";
+                card.textContent = opt;
+                card.addEventListener("click", () => {
+                    document.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+                    card.classList.add("selected");
+                    selectedOption = opt;
+                });
+                optionsGrid.appendChild(card);
+            });
+        }
+
+        // --- HÀNH ĐỘNG KIỂM TRA ĐÁP ÁN ---
+        btnSubmit.addEventListener("click", () => {
+            if (!currentExercise) return;
+
+            let isCorrect = false;
+            let userAnswer = "";
+
+            if (currentLevel === "pinyin") {
+                userAnswer = textAnswerInput.value.trim();
+                isCorrect = userAnswer.length > 0; // Luôn coi là hoàn thành nếu có đóng góp tiếng nói
+            } 
+            else if (currentSkill === "listening") {
+                if (currentExercise.type === "listen_and_choose") {
+                    isCorrect = (selectedOption && selectedOption.startsWith(currentExercise.correct_answer[0]));
+                    userAnswer = selectedOption || "Chưa chọn đáp án";
+                } else {
+                    userAnswer = textAnswerInput.value.trim();
+                    isCorrect = userAnswer.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"") === currentExercise.correct_answer.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"");
+                }
+            } 
+            else if (currentSkill === "speaking") {
+                userAnswer = textAnswerInput.value.trim();
+                isCorrect = userAnswer.length > 0; // Trọng tâm là sự phản xạ nói của người học
+            } 
+            else if (currentSkill === "reading_writing") {
+                if (currentExercise.type === "sentence_unscramble") {
+                    userAnswer = selectedChips.join("");
+                    const cleanCorrect = currentExercise.correct_answer.replace(/\s+/g, "");
+                    isCorrect = userAnswer === cleanCorrect;
+                } else {
+                    userAnswer = textAnswerInput.value.trim();
+                    isCorrect = userAnswer === currentExercise.correct_answer;
+                }
+            }
+
+            // Hiển thị bảng Kết Quả
+            feedbackPanel.style.display = "block";
+            if (isCorrect) {
+                feedbackPanel.className = "feedback-panel correct";
+                feedbackTitle.textContent = "🎉 Xuất sắc! Bạn đã trả lời đúng";
+                feedbackTitle.className = "feedback-title correct";
+            } else {
+                feedbackPanel.className = "feedback-panel incorrect";
+                feedbackTitle.textContent = "💡 Cần cố gắng hơn";
+                feedbackTitle.className = "feedback-title incorrect";
+            }
+
+            explanationContent.innerHTML = `
+                <p><strong>Của bạn:</strong> ${userAnswer || "(Không có)"}</p>
+                <p style="margin-top: 5px;"><strong>Đáp án đúng:</strong> ${currentExercise.correct_answer || currentExercise.sample_answer || "Hãy xem hướng dẫn phía dưới"}</p>
+                <p style="margin-top: 10px; color: var(--text-dark); border-top: 1px solid #f1f2f6; padding-top:10px;">
+                    <strong>Giảng viên AI phân tích:</strong> ${currentExercise.explanation || "Hãy luyện tập thường xuyên để ghi nhớ tốt hơn cấu trúc này."}
+                </p>
+            `;
+        });
+    </script>
+</body>
+</html>
